@@ -45,3 +45,19 @@ car = {
   __proto__: Function.prototype 
 }
 ```
+## 1.4  function 오브젝트 구조
+* function 오브젝트에 prototype이 있으며, constructor, __proto__ 가 연결되어있으며, Object인스턴스 연결
+* function 오브젝트에 __proto__가 있으며, Function인스턴스가 연결(array이면array,string이면string)
+```
+car = {
+  arguments: {},
+  caller: {},
+  length: 0,
+  name: "car",
+  prototype: {
+    constructor: car
+    __proto__: {} 
+  },
+  __proto__: Function.prototype 
+}
+```
