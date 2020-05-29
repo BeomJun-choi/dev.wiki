@@ -87,4 +87,8 @@ car = {
 ### 1.5.2 함수 선언문 
 * function getCar(name){함수코드}
   * function, 함수이름, 블록{} 작성은 필수
-
+  * 파라미터, 함수코드는 선택
+* 엔진이 function 키워드를 만나면 function 오브젝트를 생성하고 함수이름을 function 오브젝트 이름으로 사용
+### 1.5.3 함수 표현식
+* var getCar = function(name){함수코드}
+  * function 오브젝트를 생성하여 변수에 할당, 변수이름이 function 오브젝트의 이름 
