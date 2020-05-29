@@ -119,6 +119,7 @@ car();
 ### 1.6.2 함수코드 해석 순서
 ```
 function car(){
+  debugger;
   var name = "소나타";
   function getName(){
     return name;
@@ -131,3 +132,21 @@ car();
 1. 함수 선언문 해석 => function car(){};
 2. 변수 초기화 => var name = undefined, var driCar = undefined
 3. 코드 실행 => var name = "소나타";, var driCar = function();, getName();
+#### 1.6.2.1 함수 선언문 해석
+1. 마지막 줄에서 car() 함수를 호출
+2. 엔진 제어가 car 함수의 첫번째 줄로 이동(debugger 실행X) 
+3. 함수 안에서 함수 선언문을 찾는다(위에서 아래로 내려가면서 하나씩 검색)
+4. function getName(){}이 함수 선언문이므로 function 오브젝트를 생성
+5. 더 이상 함수 선언문이 없으므로 다시 첫번쨰 줄로 이동
+#### 1.6.2.2 변수 초기화
+6. debugger를 실행하지 않음.
+7. var name = "소나타";=> name 변수에 undefined를 할당, "소나타"라는 값을 할당하지않음
+8. function getName(){}은 초기화했으므로 초기화하지 않음
+9. var driCar = function(){}; => driCar 변수에 undefined를 할당, 함수 표현식은 변수를 선언만 함
+10. 여기까지가 초기화 단계이고, 다시 첫번째 줄로 이동
+#### 1.6.2.3 코드 실행
+1. debugger를 실행하며, 코드 멈춤
+2. var name = "소나타"; => name 변수에 소나타 할당
+3. function getName(){} 는 실행이 아닌 선언문이므로 다음줄로 이동
+4. var driCar = function(){}; => function 오브젝트를 생성하여 driCar에 할당/driCar가 function오브젝트에 할당되어서 호출가능
+5. getName() 함수를 호출 => 지금까지와 같은순서로 getName()함수의 함수와변수를 초기화하고 코드실행
