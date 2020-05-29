@@ -7,11 +7,12 @@
 * function 인스턴스
   *  new Car()처럼 인스턴스를 생성하여 Car.prototype에 연결된 메소드를 생성
 ## 1.2  function 오브젝트 생성
+### 1.2.1  function 오브젝트 생성
 * var car = function(){} 
 * 엔진이 function 키워드를 만나면 빌트인 Function 오브젝트인 prototype에 연결된 메소드로 function오브젝트 생성
 * 생성한 오브젝트를 car 변수에 할당
 * car() 형태로 호출(function 오브젝트이므로 호출할수 있음) 
-## 1.3  function 오브젝트 생성 과정
+### 1.2.2  function 오브젝트 생성 과정
 ```
 var car = function(){...}
 ```
@@ -45,7 +46,7 @@ car = {
   __proto__: Function.prototype 
 }
 ```
-## 1.4  function 오브젝트 구조
+## 1.2.3  function 오브젝트 구조
 * function 오브젝트에 prototype이 있으며, constructor, __proto__ 가 연결되어있으며, Object인스턴스 연결
 * function 오브젝트에 __proto__가 있으며, Function인스턴스가 연결(array이면array,string이면string)
 ```
@@ -61,15 +62,15 @@ car = {
   __proto__: Function.prototype 
 }
 ```
-## 1.4  function 실행환경 환경인식, 환경저장, 내부 프로퍼티
-### 1.4.1 함수 실행 환경 인식
+## 1.3  function 실행환경 환경인식, 환경저장, 내부 프로퍼티
+### 1.3.1 함수 실행 환경 인식
 * 함수가 호출되었을때 함수실행
 * 실행환경 설정 시점 =>  function 키워드를 만나 function 오브젝트를 생성할때
 * 설정하는것 => 실행영역(함수에 속한 스코프), 파라미터, 함수 코드 등
-### 1.4.2  function 실행환경 환경 저장
+### 1.3.2  function 실행환경 환경 저장
 * function 오브젝트를 생성하고, 바로 실행하지 않으므로 함수가 호출되었을때 사용할수 있도록 저장
 * 어디에 저장? => 생성한 function 오브젝트에 저장
 * 인식한 환경을 function 오브젝트의 내부 프로퍼티에 설정 => {name: value} 형태로
-### 1.4.2  내부 프로퍼티
+### 1.3.2  내부 프로퍼티
 * 엔진이 내부 처리에 사용하는 프로퍼티, 스펙 표기로 외부에서 사용불가
 * 스펙표기 [[]] 형태, 예: [[Scope]] 
