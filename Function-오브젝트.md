@@ -115,4 +115,19 @@ car();
 1. 마지막 줄에서 car 함수 호출하면 debugger에서 실행이 멈춘다.
 2. name, driCar 값은 undefined
 3. getName은 function 오브젝트이다 => function getName(){}을 해석했다는것을 의미
-4. name, driCar 값은 undefined 이며, 값이 있다는것은 해석했다는것을 의미/해석되지않았다면 값이 표시안됨 
+4. name, driCar 값은 undefined 이며, 값이 있다는것은 해석했다는것을 의미/해석되지않았다면 값이 표시안됨
+### 1.6.2 함수코드 해석 순서
+```
+function car(){
+  var name = "소나타";
+  function getName(){
+    return name;
+  };
+  var driCar = function(){};
+  getName();
+}
+car();
+```
+1. 함수 선언문 해석 => function car(){};
+2. 변수 초기화 => var name = undefined, var driCar = undefined
+3. 코드 실행 => var name = "소나타";, var driCar = function();, getName();
