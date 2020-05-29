@@ -97,3 +97,22 @@ car = {
 * 자바스크립트 언어는 스크립팅언어, 스크립팅언어는 작성된 코드를 위에서부터 한줄씩해석(환경설정)하고 실행, 하지만 자바스크립트는 다름
 * 중간에 있는 코드 먼저 해석될 수도 있음
 * 첫번째, 함수 선언문을 순서대로 해석/두번째, 표현식을 순서대로 해석
+```
+function car(){
+  console.log(name);
+  console.log(driCar);
+  console.log(getName);
+  debugger;
+  var name = "소나타";
+  function getName(){
+    return name;
+  };
+  var driCar = function(){};
+  getName();
+}
+car();
+```
+1. 마지막 줄에서 car 함수 호출하면 debugger에서 실행이 멈춘다.
+2. name, driCar 값은 undefined
+3. getName은 function 오브젝트이다 => function getName(){}을 해석했다는것을 의미
+4. name, driCar 값은 undefined 이며, 값이 있다는것은 해석했다는것을 의미/해석되지않았다면 값이 표시안됨 
