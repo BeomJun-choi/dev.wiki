@@ -150,3 +150,15 @@ car();
 3. function getName(){} 는 실행이 아닌 선언문이므로 다음줄로 이동
 4. var driCar = function(){}; => function 오브젝트를 생성하여 driCar에 할당/driCar가 function오브젝트에 할당되어서 호출가능
 5. getName() 함수를 호출 => 지금까지와 같은순서로 getName()함수의 함수와변수를 초기화하고 코드실행
+## 1.7 호이스팅
+### 1.7.1 함수 앞에서 호출
+* 함수 선언문은 초기화 단계에서 function 오브젝트를 생성하므로 어디에서도 호출가능
+* 함수 앞에서 호출가능 => 호이스팅
+* 초기화 단계에서 값이 있으면 초기화하지 않음
+```
+var result = car();
+console.log(result);
+function car(){
+ return "호이스팅";
+}
+```
