@@ -12,5 +12,36 @@
 * 생성한 오브젝트를 car 변수에 할당
 * car() 형태로 호출(function 오브젝트이므로 호출할수 있음) 
 ## 1.3  function 오브젝트 생성 과정
-### 1. var car = function(){...} 형태의 키워드를 만나면 
-### 2. var car = function(){...} 형태의 키워드를 만나면 
+```
+var car = function(){...}
+```
+1. var car = function(){...} 형태의 키워드를 만나면 오브젝트를 생성하고 저장
+2. car는 function 오브젝트의 이름 오브젝트에 {...} 프로퍼티가 없는상태({car: {...}})
+3. car 오브젝트에 prototype 오브젝트를 첨부
+4. prototype에 constructor 프로퍼티 첨부(prototype.constructor 가 car 오브젝트를 참조)
+5. prototype에 __proto__ 오브젝트 첨부
+```
+car = {
+  prototype: {
+    constructor: car
+    __proto__: {} 
+  }
+}
+```
+6. 빌트인 Object.prototype의 메소드로 Object 인스턴스를 생성하여 prototype.__proto__에 첨부
+7. car 오브젝트에 __proto__ 오브젝트 첨부(car.__proto__ 구조)
+8. 빌트인 Function.prototype 의 메소드로 function 인스턴스를 참조하여 car.__proto__ 에 첨부
+9. car 오브젝트 프로퍼티에 초기값 설정(arguments, caller, length, name 프로퍼티)
+```
+car = {
+  arguments: {},
+  caller: {},
+  length: 0,
+  name: "car",
+  prototype: {
+    constructor: car
+    __proto__: {} 
+  },
+  __proto__: Function.prototype 
+}
+```
