@@ -9,6 +9,7 @@ var cars = [
 ]
 1.age가 10년 이상 된 차만 뽑으시오
 2.age가 10년 이하 된 차만 뽑으시오
+3.차량의 10년이상 name만 추출하시오
 4.차량의 10년이하 name만 추출하시오
 ```
 ### 1.1.1. 함수형 프로그래밍(before)
@@ -22,3 +23,62 @@ for(var i = 0; i < cars.length; i++){
 }
 console.log("list=>"+list_1)
 ```
+* age가 10년 이하 된 차만 뽑으시오
+```
+var list_2 = [];
+for(var i = 0; i < cars.length; i++){
+    if(cars[i].age <= 10){
+        list_2.push(cars[i]);
+    }
+}
+console.log("list=>"+list_2)
+```
+* 차량의 10년이상 name만 추출하시오
+```
+var list_2 = [];
+for(var i = 0; i < cars.length; i++){
+    if(cars[i].age >= 10){
+        list_2.push(cars[i].name);
+    }
+}
+console.log("list=>"+list_2)
+```
+* 차량의 10년이하 name만 추출하시오
+```
+var list_2 = [];
+for(var i = 0; i < cars.length; i++){
+    if(cars[i].age <= 10){
+        list_2.push(cars[i].name);
+    }
+}
+console.log("list=>"+list_2)
+```
+> 함수형 프로그래밍을 하지 않으면 이처럼 반복된 코드 발생
+***
+### 1.1.1. 함수형 프로그래밍 활용
+* filter
+```
+function _filter(list, predi){
+    var newList = [];
+    for(var i = 0; i < list.length; i++){
+        console.log(list[i]);
+        if(predi(list[i])){
+            newList.push(cars[i]);
+        }
+    }
+    return newList;
+}
+_filter(cars, function(car){return car.age >= 10})
+```
+* map
+```
+function _map(list, mapper){
+    var newList = [];
+    for(var i =0; i < list.length; i++){
+        newList.push(mapper(list[i]));
+    }
+    return newList;
+}
+_map(cars, function(car){return car.name})
+```
+> _map(_filter(cars, function(list){return list.age >= 10}), function(car){return car.name})
