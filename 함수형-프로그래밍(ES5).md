@@ -91,7 +91,7 @@ function _each(list, iter){
     return list;
 }
 ```
-## 1.1. curry, curryr
+## 1.2. curry, curryr
 * 모든인자를 받을떄까지 함수 실행
 ```
 function _curry(fn){
@@ -117,3 +117,23 @@ function _curry(fn){
 }
 ```
 > 아직까지 왜 사용하는지 모르겠음(추후 확인필요)
+## 1.3. reduce
+* 축약함수이고, 매우 중요하며 다양하게 활용가능
+```
+function _reduce(list, iter, memo){
+	if(arguments.length ==2){
+	  memo = list[0];
+	  list = _rest(list);
+	}
+	_each(list, function(val){
+	    memo = iter(memo, val);
+	});
+	return memo;
+}
+
+var slice = Array.prototype.slice;
+function _rest(list, num){
+  return slice.call(list, num || 1);
+}
+_reduce([1,2,3], add, 0);
+```
