@@ -82,6 +82,15 @@ function _map(list, mapper){
 _map(cars, function(car){return car.name})
 ```
 > _map(_filter(cars, function(list){return list.age >= 10}), function(car){return car.name})
+* each
+```
+function _each(list, iter){
+    for(var i = 0; i < list.length; i++){
+        iter(list[i]);
+    }
+    return list;
+}
+```
 ## 1.1. curry, curryr
 * 모든인자를 받을떄까지 함수 실행
 ```
