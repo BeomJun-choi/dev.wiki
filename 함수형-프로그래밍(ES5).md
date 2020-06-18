@@ -86,16 +86,24 @@ _map(cars, function(car){return car.name})
 * 모든인자를 받을떄까지 함수 실행
 ```
 function _curry(fn){
-    return function(a, b){
-        return function(c, d){
-            return fn(a, b, c, d);
+    return function(a){
+        return function(b{
+            return fn(a, b);
         }
     }
   }
 }
-var add = _curry(function(a, b, c, d){
- return a + b + c + d;
+var add = _curry(function(a, b){
+ return a + b;
 });
-add(10,20);//실행되지않고 안쪽 함수 실행
-add(10,20)(30,40);
+add(10);//실행되지않고 안쪽 함수 실행
+add(10)(30);
+```
+* 아래 코드처럼 하면 조금 더 간결하게 코딩
+```
+function _curry(fn){
+    return function(a,b){
+        return arguments.length == 2 ? fn(a, b) : function(b){return fn(a, b)};
+    }
+}
 ```
