@@ -96,6 +96,6 @@ function _curry(fn){
 var add = _curry(function(a, b, c, d){
  return a + b + c + d;
 });
-add(10,20);
+add(10,20);//실행되지않고 안쪽 함수 실행
 add(10,20)(30,40);
 ```
